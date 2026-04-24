@@ -1,0 +1,19 @@
+# Real backend dependencies for running the experiment with a Hugging Face causal LM.
+# Install with:
+# PIP_INDEX_URL=https://pypi.org/simple \
+# PIP_TRUSTED_HOST='pypi.org files.pythonhosted.org' \
+# python -m pip install -r requirements-real.txt
+
+numpy>=1.26
+matplotlib>=3.7
+PyYAML>=6.0
+requests>=2.31
+accelerate>=0.30
+datasets>=2.19
+safetensors>=0.4
+sentencepiece>=0.2
+transformers>=4.40
+torch>=2.2
+
+# Optional, install separately on a compatible CUDA machine if you want 4-bit loading.
+# bitsandbytes>=0.43

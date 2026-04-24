@@ -1,0 +1,87 @@
+{
+  "experiment_name": "deepseek8b_qwen3_actor",
+  "generator": {
+    "kind": "transformers",
+    "model": "/root/autodl-tmp/da_llama3 8b",
+    "samples_per_question": 1,
+    "max_new_tokens": 4096,
+    "temperature": 0.6,
+    "top_p": 1.0,
+    "seed": 0
+  },
+  "teacher_generator": null,
+  "model_backend": {
+    "kind": "transformers",
+    "model_name": "/root/autodl-tmp/da_llama3 8b",
+    "device": "cuda",
+    "layer_index": 19,
+    "hook_module": "model.layers.19",
+    "injection_token_policy": "last_token",
+    "max_new_tokens": 4096,
+    "temperature": 0.6
+  },
+  "sae": {
+    "kind": "sae_lens",
+    "path": "/root/autodl-tmp/ds_sae"
+  },
+  "paths": {
+    "trajectory_path": "../artifacts/deepseek8b_qwen3_actor_trajectories.jsonl",
+    "tuning_question_path": "../datasets/gsm8k_tuning.jsonl",
+    "eval_question_path": "../datasets/gsm8k_eval.jsonl",
+    "vector_path": "../artifacts/deepseek8b_qwen3_actor_vector.json",
+    "predictions_path": "../artifacts/deepseek8b_qwen3_actor_predictions.jsonl",
+    "summary_path": "../artifacts/deepseek8b_qwen3_actor_summary.json",
+    "routing_trace_path": "../artifacts/deepseek8b_qwen3_actor_routing_trace.jsonl",
+    "router_artifact_path": "../artifacts/deepseek8b_qwen3_actor_router.json"
+  },
+  "vector": {
+    "layer_indices": [19],
+    "latent_top_k": 20
+  },
+  "evaluation": {
+    "alpha_grid": [0.2, 0.6, 1.0, 1.4],
+    "primary_alpha": 1.0,
+    "conditions": ["base", "injected_static", "injected_dynamic"],
+    "max_eval_questions": 0
+  },
+  "router_training": {
+    "dispatcher_kind": "transformers",
+    "dispatcher_model_name": "/root/autodl-tmp/models/qwen3-0.6b-base",
+    "dispatcher_device": "cuda",
+    "dispatcher_freeze_backbone": true,
+    "max_text_tokens": 512,
+    "train_epochs": 20,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "top_n": 2,
+    "gate_threshold": 0.5
+  },
+  "train_mix": {
+    "output_all_path": "../datasets/train_mix_300_all.jsonl",
+    "output_balanced_path": "../datasets/train_mix_300_balanced.jsonl",
+    "manifest_path": "../datasets/train_mix_300_manifest.json",
+    "max_per_source": {
+      "gsm8k": 150,
+      "math": 90,
+      "aime25": 30,
+      "gpqa": 30
+    },
+    "gsm8k_source": "openai/gsm8k",
+    "gsm8k_config": "main",
+    "math_source": "EleutherAI/hendrycks_math",
+    "math_subjects": [
+      "algebra",
+      "counting_and_probability",
+      "geometry",
+      "intermediate_algebra",
+      "number_theory",
+      "prealgebra",
+      "precalculus"
+    ],
+    "aime_source": "math-ai/aime25",
+    "aime_split": "test",
+    "gpqa_source": "zekeZZ/gpqa_all",
+    "gpqa_config": "gpqa-all",
+    "allow_gsm8k_fallback_tuning": true
+  }
+}
