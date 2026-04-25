@@ -36,7 +36,7 @@
   },
   "vector": {
     "layer_indices": [19],
-    "latent_top_k": 20
+    "latent_top_k": 50
   },
   "evaluation": {
     "alpha_grid": [0.2, 0.6, 1.0, 1.4],

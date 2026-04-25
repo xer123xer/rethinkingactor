@@ -66,7 +66,7 @@ class VectorConfig:
     label_keywords: dict[str, list[str]] = field(default_factory=dict)
     span_window_tolerance: int = 8
     require_boxed_final_answer: bool = True
-    latent_top_k: int = 20
+    latent_top_k: int = 50
     candidate_top_k: int = 50
     keyword_context_window_tokens: int = 2
     reason_score_entropy_alpha: float = 1.0

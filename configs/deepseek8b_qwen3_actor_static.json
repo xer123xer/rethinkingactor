@@ -40,7 +40,7 @@
     "layer_indices": [
       19
     ],
-    "latent_top_k": 20
+    "latent_top_k": 50
   },
   "evaluation": {
     "alpha_grid": [

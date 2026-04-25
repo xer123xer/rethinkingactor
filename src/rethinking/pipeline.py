@@ -773,7 +773,18 @@ def _rank_reason_candidates(
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     mean_delta, coverage, stability = _sample_delta_feature_stats(sample_vectors, len(latent_diff))
-    for index, score in enumerate(reason_scores):
+    sae_limit = max(0, min(int(limit), len(latent_diff)))
+    top_sae_indices = [
+        index
+        for index, _delta in sorted(
+            enumerate(latent_diff),
+            key=lambda item: (float(item[1]), -int(item[0])),
+            reverse=True,
+        )[:sae_limit]
+    ]
+    sae_rank_by_index = {index: rank for rank, index in enumerate(top_sae_indices, start=1)}
+    for index in top_sae_indices:
+        score = reason_scores[index]
         delta = float(latent_diff[index])
         positive = _positive_part(float(keyword_mean[index]))
         negative = _positive_part(float(non_keyword_mean[index]))
@@ -806,6 +817,7 @@ def _rank_reason_candidates(
                 "purity": float(purity),
                 "keyword_entropy": float(entropy_weights[index]),
                 "filter_passed": True,
+                "sae_impact_rank": int(sae_rank_by_index[index]),
             }
         )
     rows.sort(
@@ -817,10 +829,9 @@ def _rank_reason_candidates(
         ),
         reverse=True,
     )
-    chosen = rows[: max(0, min(int(limit), len(rows)))]
-    for rank, item in enumerate(chosen, start=1):
+    for rank, item in enumerate(rows, start=1):
         item["candidate_rank"] = rank
-    return chosen
+    return rows
 
 
 def _single_feature_decoded_vector(sae, latent_dim: int, feature_index: int, value: float) -> list[float]:
