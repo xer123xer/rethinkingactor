@@ -1,0 +1,12 @@
+{
+  "experiment_name": "deepseek8b_qwen3_actor_static",
+  "config_path": "/root/rethinking/rethinkingchangetodesk/configs/deepseek8b_qwen3_actor_static.json",
+  "stage": "estimate_vector",
+  "state": "running",
+  "updated_at_utc": "2026-04-23T18:00:53+00:00",
+  "details": {
+    "trajectory_count": 300,
+    "layer_index": 19,
+    "latent_top_k": 20
+  }
+}
